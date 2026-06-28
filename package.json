@@ -1,0 +1,20 @@
+{
+  "name": "drillcorp-resources",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "anim:install": "python3 -m venv animations/.venv && TMPDIR=animations/.buildtmp animations/.venv/bin/pip install -r animations/requirements.txt",
+    "anim:render": "bash animations/render.sh"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.3.0",
+    "astro": "^5.6.1",
+    "sharp": "^0.33.5"
+  }
+}

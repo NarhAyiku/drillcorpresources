@@ -1,0 +1,163 @@
+---
+/**
+ * Contact form (FR-009). Posts to Web3Forms when a public access key is set in
+ * PUBLIC_WEB3FORMS_KEY; otherwise gracefully degrades to a mailto: submission so
+ * the form is never broken. Client-side validation + inline status messaging.
+ */
+import Button from './Button.astro';
+import { SERVICE_OPTIONS, CONTACT } from '../config/site';
+
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const hasKey = accessKey.length > 0;
+---
+
+<form
+  id="contact-form"
+  class="form"
+  method="POST"
+  action={hasKey ? 'https://api.web3forms.com/submit' : `mailto:${CONTACT.email}`}
+  data-mode={hasKey ? 'web3forms' : 'mailto'}
+  data-fallback={CONTACT.email}
+  {...!hasKey ? { enctype: 'text/plain' } : {}}
+>
+  {hasKey && <input type="hidden" name="access_key" value={accessKey} />}
+  <input type="hidden" name="subject" value="New enquiry from drillcorpresources.com" />
+  {hasKey && <input type="hidden" name="from_name" value="DrillCorp Website" />}
+  <!-- honeypot -->
+  <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  <div class="form__row">
+    <label class="field">
+      <span>Name <i>*</i></span>
+      <input type="text" name="name" required autocomplete="name" placeholder="Your full name" />
+    </label>
+    <label class="field">
+      <span>Company</span>
+      <input type="text" name="company" autocomplete="organization" placeholder="Company name" />
+    </label>
+  </div>
+
+  <div class="form__row">
+    <label class="field">
+      <span>Email <i>*</i></span>
+      <input type="email" name="email" required autocomplete="email" placeholder="you@company.com" />
+    </label>
+    <label class="field">
+      <span>Phone Number</span>
+      <input type="tel" name="phone" autocomplete="tel" placeholder="+233 ..." />
+    </label>
+  </div>
+
+  <label class="field">
+    <span>Service of Interest</span>
+    <select name="service">
+      <option value="" selected>Select a service…</option>
+      {SERVICE_OPTIONS.map((s) => <option value={s}>{s}</option>)}
+    </select>
+  </label>
+
+  <label class="field">
+    <span>Message <i>*</i></span>
+    <textarea name="message" rows="5" required placeholder="Tell us about your capability or enquiry…"></textarea>
+  </label>
+
+  <div class="form__footer">
+    <Button type="submit" variant="gold" arrow={false} class="form__submit">Send Message</Button>
+    <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+  </div>
+</form>
+
+<style>
+  .form { display: grid; gap: 1.3rem; }
+  .form__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.3rem;
+  }
+  .field { display: grid; gap: 0.45rem; }
+  .field > span {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--black);
+  }
+  .field i { color: var(--gold-deep); font-style: normal; }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.96rem;
+    color: var(--black);
+    background: var(--white);
+    border: 1px solid var(--gray-border);
+    border-radius: var(--radius);
+    transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  }
+  .field textarea { resize: vertical; }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.28);
+  }
+  .form__footer {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .form__submit { display: inline-flex; }
+  .form__status { font-size: 0.92rem; margin: 0; }
+  .form__status[data-state='ok'] { color: #1f7a3d; }
+  .form__status[data-state='err'] { color: #b3261e; }
+  @media (max-width: 600px) {
+    .form__row { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('form-status');
+  if (form && status) {
+    const mode = form.dataset.mode;
+    form.addEventListener('submit', async (e) => {
+      // mailto mode: let the browser open the mail client natively.
+      if (mode !== 'web3forms') {
+        status.textContent = 'Opening your email app…';
+        return;
+      }
+      e.preventDefault();
+      const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+      if (submitBtn?.disabled) return; // guard against double-submit
+      if (submitBtn) submitBtn.disabled = true;
+      status.removeAttribute('data-state');
+      status.textContent = 'Sending…';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          form.reset();
+          status.setAttribute('data-state', 'ok');
+          status.textContent = 'Thank you — your message has been sent. We’ll be in touch shortly.';
+        } else {
+          throw new Error(data.message || 'Submission failed');
+        }
+      } catch (err) {
+        status.setAttribute('data-state', 'err');
+        status.textContent =
+          'Something went wrong. Please email us directly at ' +
+          (form.dataset.fallback || 'drillcorp.resources@drillcorpresources.com') + '.';
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  }
+</script>

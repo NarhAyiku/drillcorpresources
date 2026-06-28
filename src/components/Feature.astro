@@ -1,0 +1,63 @@
+---
+/**
+ * Compact icon feature — used in value strips and "why partner" grids.
+ * `tone` switches between dark-section and light-section styling.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  title: string;
+  desc?: string;
+  icon: string;
+  tone?: 'light' | 'dark';
+  center?: boolean;
+}
+const { title, desc, icon, tone = 'light', center = false } = Astro.props;
+---
+
+<div class={`feature feature--${tone}`} data-center={center}>
+  <span class="feature__icon"><Icon name={icon} size={26} /></span>
+  <div>
+    <h4 class="feature__title">{title}</h4>
+    {desc && <p class="feature__desc">{desc}</p>}
+  </div>
+</div>
+
+<style>
+  .feature {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .feature[data-center='true'] {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.7rem;
+  }
+  .feature__icon {
+    color: var(--gold);
+    flex: none;
+  }
+  .feature__title {
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.25rem;
+  }
+  .feature--light .feature__title {
+    color: var(--black);
+  }
+  .feature--dark .feature__title {
+    color: var(--white);
+  }
+  .feature__desc {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .feature--light .feature__desc {
+    color: var(--color-text-soft);
+  }
+  .feature--dark .feature__desc {
+    color: rgba(255, 255, 255, 0.75);
+  }
+</style>

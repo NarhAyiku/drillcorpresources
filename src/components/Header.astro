@@ -1,0 +1,270 @@
+---
+/**
+ * Sticky site header — top contact bar, logo, primary nav, Partner CTA,
+ * and an accessible mobile hamburger menu (tiny inline JS, no framework).
+ */
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import Button from './Button.astro';
+import { NAV_LINKS, CONTACT } from '../config/site';
+
+const current = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? current === '/' : current.startsWith(href);
+---
+
+<header class="site-header" id="site-header">
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <a href={CONTACT.phoneHref} class="topbar__item">
+        <Icon name="phone" size={15} />{CONTACT.phone}
+      </a>
+      <a href={`mailto:${CONTACT.email}`} class="topbar__item">
+        <Icon name="mail" size={15} />{CONTACT.email}
+      </a>
+    </div>
+  </div>
+
+  <div class="nav">
+    <div class="container nav__inner">
+      <Logo variant="light" />
+
+      <nav class="nav__links" aria-label="Main navigation">
+        {
+          NAV_LINKS.map((link) => (
+            <a
+              href={link.href}
+              class="nav__link"
+              aria-current={isActive(link.href) ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="nav__cta">
+        <Button href="/contact/" variant="gold" arrow={false}>Partner With Us</Button>
+      </div>
+
+      <button class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Mobile navigation">
+      {
+        NAV_LINKS.map((link) => (
+          <a href={link.href} class="mobile-menu__link" aria-current={isActive(link.href) ? 'page' : undefined}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+    <a href="/contact/" class="mobile-menu__cta">Partner With Us</a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--black);
+  }
+  .topbar {
+    background: var(--gray-darker);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 0.82rem;
+  }
+  .topbar__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem 2rem;
+    padding-block: 0.5rem;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .topbar__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .topbar__item :global(svg) {
+    flex: none;
+  }
+  .topbar__item:hover {
+    color: var(--gold);
+  }
+  .topbar__item :global(svg) {
+    color: var(--gold);
+  }
+
+  .nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1rem;
+  }
+  .nav__links {
+    display: flex;
+    gap: clamp(1rem, 0.3rem + 1.6vw, 2.2rem);
+    margin-left: auto;
+    margin-right: 1.5rem;
+  }
+  .nav__link {
+    position: relative;
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.82);
+    padding-block: 0.3rem;
+    transition: color var(--dur) var(--ease);
+  }
+  .nav__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width var(--dur) var(--ease);
+  }
+  .nav__link:hover,
+  .nav__link:focus-visible,
+  .nav__link[aria-current='page'] {
+    color: var(--gold);
+  }
+  .nav__link:hover::after,
+  .nav__link:focus-visible::after,
+  .nav__link[aria-current='page']::after {
+    width: 100%;
+  }
+  .nav__toggle:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  .nav__toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+  }
+  .nav__toggle span {
+    width: 26px;
+    height: 2px;
+    background: var(--white);
+    transition: transform var(--dur) var(--ease), opacity var(--dur) var(--ease);
+  }
+  .nav__toggle[aria-expanded='true'] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .nav__toggle[aria-expanded='true'] span:nth-child(2) {
+    opacity: 0;
+  }
+  .nav__toggle[aria-expanded='true'] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .mobile-menu {
+    background: var(--gray-dark);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1rem var(--gutter) 1.6rem;
+  }
+  .mobile-menu nav {
+    display: flex;
+    flex-direction: column;
+  }
+  .mobile-menu__link {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.85);
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .mobile-menu__link[aria-current='page'],
+  .mobile-menu__link:hover {
+    color: var(--gold);
+  }
+  .mobile-menu__cta {
+    display: block;
+    text-align: center;
+    margin-top: 1.2rem;
+    background: var(--gold);
+    color: var(--black);
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    padding: 0.9rem;
+    border-radius: var(--radius);
+  }
+
+  @media (max-width: 980px) {
+    .nav__links,
+    .nav__cta {
+      display: none;
+    }
+    .nav__toggle {
+      display: flex;
+    }
+  }
+  @media (max-width: 560px) {
+    .topbar__inner {
+      justify-content: center;
+      gap: 0.35rem 1.2rem;
+      font-size: 0.95em;
+    }
+    .topbar {
+      font-size: 0.74rem;
+    }
+    .topbar__item {
+      max-width: 100%;
+    }
+    /* keep the long email on its own line, ellipsified if needed */
+    .topbar__item:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const menu = document.getElementById('mobile-menu');
+  if (toggle && menu) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menu.hidden = !open;
+    };
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    // Close the menu when a navigation link inside it is chosen.
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+    // Close on Escape for keyboard users.
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        (toggle as HTMLButtonElement).focus();
+      }
+    });
+  }
+</script>

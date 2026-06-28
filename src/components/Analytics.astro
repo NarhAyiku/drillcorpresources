@@ -1,0 +1,27 @@
+---
+/**
+ * Privacy-friendly analytics (Plausible).
+ *
+ * Cookie-less and GDPR-friendly. The snippet only renders when the
+ * `PUBLIC_ANALYTICS_DOMAIN` environment variable is set, so analytics stay
+ * off during local development and any environment that hasn't opted in.
+ *
+ * To enable, set the variable to the site's registered Plausible domain, e.g.:
+ *
+ *   PUBLIC_ANALYTICS_DOMAIN=drillcorpresources.com
+ *
+ * The `PUBLIC_` prefix is required by Astro/Vite to expose the value to the
+ * built output. When unset, nothing is injected into the page.
+ */
+const analyticsDomain = import.meta.env.PUBLIC_ANALYTICS_DOMAIN;
+---
+
+{
+  analyticsDomain && (
+    <script
+      defer
+      data-domain={analyticsDomain}
+      src="https://plausible.io/js/script.js"
+    />
+  )
+}

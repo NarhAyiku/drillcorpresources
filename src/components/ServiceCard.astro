@@ -1,0 +1,125 @@
+---
+/**
+ * Service card — gold icon tile, title, summary, bullet points, learn-more link.
+ * Used on Home (compact) and Services (full with points).
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  title: string;
+  icon: string;
+  summary: string;
+  points?: string[];
+  href?: string;
+  id?: string;
+}
+const { title, icon, summary, points = [], href = '/services/', id } = Astro.props;
+---
+
+<article class="card" id={id}>
+  <div class="card__head">
+    <span class="card__icon"><Icon name={icon} size={26} /></span>
+    <h3 class="card__title">{title}</h3>
+  </div>
+  <p class="card__summary">{summary}</p>
+  {
+    points.length > 0 && (
+      <ul class="card__points">
+        {points.map((p) => (
+          <li>{p}</li>
+        ))}
+      </ul>
+    )
+  }
+  <a class="card__link" href={href}>
+    Learn More
+    <Icon name="arrow" size={16} />
+  </a>
+</article>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: var(--white);
+    border: 1px solid var(--gray-border);
+    border-top: 3px solid transparent;
+    padding: 2rem 1.8rem;
+    height: 100%;
+    transition:
+      border-color var(--dur) var(--ease),
+      box-shadow var(--dur) var(--ease),
+      transform var(--dur) var(--ease);
+  }
+  .card:hover {
+    border-top-color: var(--gold);
+    box-shadow: var(--shadow-card);
+    transform: translateY(-4px);
+  }
+  .card__head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .card__icon {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    flex: none;
+    background: var(--black);
+    color: var(--gold);
+    border-radius: var(--radius);
+  }
+  .card__title {
+    font-size: var(--text-h3);
+    color: var(--black);
+  }
+  .card__summary {
+    color: var(--color-text-soft);
+    font-size: 0.96rem;
+  }
+  .card__points {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+    margin-top: auto;
+  }
+  .card__points li {
+    position: relative;
+    padding-left: 1.1rem;
+    font-size: 0.92rem;
+    color: var(--color-text-soft);
+  }
+  .card__points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 5px;
+    height: 5px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+  .card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.4rem;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--black);
+  }
+  .card__link :global(svg) {
+    color: var(--gold);
+    transition: transform var(--dur) var(--ease);
+  }
+  .card__link:hover :global(svg) {
+    transform: translateX(4px);
+  }
+</style>

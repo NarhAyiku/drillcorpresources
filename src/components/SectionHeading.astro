@@ -1,0 +1,31 @@
+---
+/**
+ * Eyebrow + title block. `align` centers for full-width sections.
+ */
+interface Props {
+  eyebrow: string;
+  title: string;
+  align?: 'left' | 'center';
+  light?: boolean;
+}
+const { eyebrow, title, align = 'left', light = false } = Astro.props;
+---
+
+<div class={`heading heading--${align}`} data-light={light}>
+  <span class={`eyebrow ${align === 'center' ? 'eyebrow--center' : ''}`}>{eyebrow}</span>
+  <h2 class="section-title">{title}</h2>
+</div>
+
+<style>
+  .heading--center {
+    text-align: center;
+    margin-inline: auto;
+  }
+  .heading--center :global(.section-title) {
+    margin-inline: auto;
+    max-width: 22ch;
+  }
+  .heading[data-light='true'] :global(.section-title) {
+    color: var(--white);
+  }
+</style>
