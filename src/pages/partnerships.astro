@@ -1,0 +1,499 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import CTASection from '../components/CTASection.astro';
+import { WHY_PARTNER } from '../config/site';
+
+const support = [
+  { icon: 'pin', title: 'Local Representation', desc: 'A credible in-country presence that represents your brand and protects your interests with operators, regulators, and partners.' },
+  { icon: 'chart', title: 'Market Intelligence', desc: 'Timely insight into projects, drilling programs, tenders, regulatory shifts, and competitor activity across Ghana and West Africa.' },
+  { icon: 'people', title: 'Stakeholder Engagement', desc: 'Trusted access to government agencies, GNPC, operators, and key industry decision-makers.' },
+  { icon: 'doc', title: 'Local Content Support', desc: 'Guidance on meeting Ghana’s local content requirements and structuring compliant, competitive partnerships.' },
+  { icon: 'truck', title: 'Logistics Coordination', desc: 'On-the-ground logistics, mobilization, and operational support to keep your scope moving.' },
+  { icon: 'spark', title: 'Tender Monitoring', desc: 'Active tracking of upcoming tenders and bid opportunities so you never miss a window.' },
+];
+
+const idealPartners = [
+  'Oilfield service companies',
+  'Drilling service providers',
+  'Mud logging & wireline companies',
+  'Solids control & cementing specialists',
+  'Fuel marking technology companies',
+  'Tank gauging & ATG providers',
+  'Mining fuel management providers',
+  'Downstream petroleum companies',
+];
+
+const process = [
+  {
+    icon: 'phone',
+    title: 'Introductory Discussion',
+    desc: 'A confidential conversation to understand your capability, objectives, and target scope in Ghana and West Africa — and to confirm a credible fit on both sides.',
+  },
+  {
+    icon: 'chart',
+    title: 'Opportunity Assessment',
+    desc: 'We map the live and upcoming opportunities relevant to you, assess local content and regulatory requirements, and outline a realistic route to market.',
+  },
+  {
+    icon: 'handshake',
+    title: 'Local Positioning & Representation',
+    desc: 'We agree clear terms of engagement and put a formal representation agreement in place, defining scope, expectations, exclusivity, and how we represent your brand.',
+  },
+  {
+    icon: 'truck',
+    title: 'Mobilization & Market Entry',
+    desc: 'We activate stakeholder introductions, position you for tenders, and coordinate the logistics and on-the-ground support needed to deliver your first scope.',
+  },
+  {
+    icon: 'milestone',
+    title: 'Ongoing Support',
+    desc: 'As your in-country team, we sustain relationships, monitor new tenders, and keep you compliant and competitive as the market evolves.',
+  },
+];
+
+const engagementModels = [
+  {
+    icon: 'pin',
+    title: 'Local Representation & Agency',
+    desc: 'We act as your dedicated in-country representative — managing relationships, protecting your interests, and giving operators and regulators a credible local point of contact.',
+    points: ['Brand representation', 'Stakeholder management', 'Exclusive or non-exclusive'],
+  },
+  {
+    icon: 'chart',
+    title: 'Business Development Retainer',
+    desc: 'An ongoing engagement focused on opportunity tracking, tender monitoring, and market intelligence so your pipeline in West Africa stays active and informed.',
+    points: ['Tender monitoring', 'Market intelligence', 'Pipeline development'],
+  },
+  {
+    icon: 'handshake',
+    title: 'Project-Specific Partnership',
+    desc: 'A focused collaboration around a defined opportunity or contract — combining your technical capability with our local content, logistics, and delivery support.',
+    points: ['Defined scope', 'Local content structuring', 'Delivery coordination'],
+  },
+];
+
+const faqs = [
+  {
+    q: 'Do you work on an exclusive basis?',
+    a: 'We can structure exclusive or non-exclusive arrangements depending on your scope, segment, and ambitions. Exclusivity, territory, and product lines are agreed clearly and documented in the representation agreement before any engagement begins.',
+  },
+  {
+    q: 'How do you protect our confidentiality and commercial information?',
+    a: 'Discussions are confidential from the first conversation, and we are happy to sign a mutual non-disclosure agreement before sharing sensitive technical, pricing, or strategic information. Your commercial interests are treated with strict discretion.',
+  },
+  {
+    q: 'Can you help us meet Ghana’s local content requirements?',
+    a: 'Yes. We advise on Ghana’s Petroleum (Local Content and Local Participation) requirements and help structure compliant, competitive partnerships — including local participation, joint bidding, and the documentation operators and regulators expect.',
+  },
+  {
+    q: 'How quickly can we get started?',
+    a: 'Initial discussions can begin immediately. Once scope and terms are agreed and any NDA or representation agreement is in place, we can typically begin stakeholder engagement and tender monitoring within a matter of weeks.',
+  },
+];
+---
+
+<BaseLayout
+  title="Partnerships"
+  description="Partner with DrillCorp Resources for local representation, market intelligence, stakeholder engagement, local content support, logistics coordination, and tender monitoring in Ghana and West Africa."
+  keywords="energy partnerships West Africa, local content support Ghana, oilfield partner Ghana, market entry Ghana, tender monitoring Ghana"
+>
+  <PageBanner
+    eyebrow="Partnership Opportunities"
+    title="Partner With DrillCorp Resources"
+    intro="We help international service and technology companies enter, win, and deliver in Ghana and West Africa — acting as your trusted local team."
+    crumb="Partnerships"
+  />
+
+  <!-- Support grid -->
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="How We Support Partners" title="Everything You Need On The Ground" align="center" />
+      <div class="support">
+        {support.map((s) => (
+          <article class="support__card reveal">
+            <span class="support__icon"><Icon name={s.icon} size={26} /></span>
+            <div>
+              <h3>{s.title}</h3>
+              <p>{s.desc}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Ideal partners -->
+  <section class="section section--dark">
+    <div class="container ideal">
+      <div class="ideal__intro reveal">
+        <SectionHeading eyebrow="Who We Work With" title="Ideal Partners" light />
+        <p class="lead">
+          We collaborate with specialized companies that bring world-class capability and
+          are seeking a serious, credible route into the Ghanaian and West African market.
+        </p>
+        <Button href="/contact/" variant="gold">Request a Partnership Discussion</Button>
+      </div>
+      <ul class="ideal__list reveal">
+        {idealPartners.map((p) => (
+          <li><Icon name="arrow" size={16} />{p}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Why partner -->
+  <section class="section section--surface">
+    <div class="container">
+      <SectionHeading eyebrow="Why DrillCorp" title="The Local Advantage" align="center" />
+      <div class="why">
+        {WHY_PARTNER.map((w) => (
+          <article class="why__card reveal">
+            <span class="why__icon"><Icon name={w.icon} size={24} /></span>
+            <h3>{w.title}</h3>
+            <p>{w.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Partnership process -->
+  <section class="section">
+    <div class="container">
+      <SectionHeading
+        eyebrow="How Engagement Works"
+        title="A Clear Path To Market"
+        align="center"
+      />
+      <p class="lead process__lead">
+        A structured, transparent journey — from first conversation to sustained
+        in-country support — designed to de-risk your entry into Ghana and West Africa.
+      </p>
+      <ol class="process">
+        {process.map((step, i) => (
+          <li class="process__step reveal">
+            <span class="process__num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="process__icon"><Icon name={step.icon} size={24} /></span>
+            <h3>{step.title}</h3>
+            <p>{step.desc}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Engagement models -->
+  <section class="section section--dark">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Engagement Models"
+        title="Ways We Can Work Together"
+        align="center"
+        light
+      />
+      <p class="lead models__lead">
+        Flexible engagement structures shaped around your goals. Commercial terms are
+        tailored to each partnership and discussed confidentially.
+      </p>
+      <div class="models">
+        {engagementModels.map((m) => (
+          <article class="models__card reveal">
+            <span class="models__icon"><Icon name={m.icon} size={24} /></span>
+            <h3>{m.title}</h3>
+            <p>{m.desc}</p>
+            <ul class="models__points">
+              {m.points.map((pt) => (
+                <li><Icon name="arrow" size={14} />{pt}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--surface">
+    <div class="container faq-wrap">
+      <SectionHeading
+        eyebrow="Common Questions"
+        title="What Partners Ask Us"
+        align="center"
+      />
+      <div class="faq reveal">
+        {faqs.map((f) => (
+          <details class="faq__item">
+            <summary>
+              <span>{f.q}</span>
+              <Icon name="arrow" size={18} />
+            </summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    heading="Let’s Talk Partnership"
+    text="Bring your capability — we’ll bring the market. Reach out to start a confidential partnership discussion."
+    ctaLabel="Request a Discussion"
+  />
+</BaseLayout>
+
+<style>
+  .support {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .support__card {
+    display: flex;
+    gap: 1.1rem;
+    background: var(--white);
+    border: 1px solid var(--gray-border);
+    padding: 1.8rem;
+    transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  }
+  .support__card:hover {
+    border-color: var(--gold);
+    box-shadow: var(--shadow-card);
+  }
+  .support__icon {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    flex: none;
+    background: var(--black);
+    color: var(--gold);
+    border-radius: var(--radius);
+  }
+  .support__card h3 { font-size: 1.1rem; color: var(--black); margin-bottom: 0.4rem; }
+  .support__card p { font-size: 0.92rem; color: var(--color-text-soft); }
+
+  .ideal {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(2rem, 1rem + 4vw, 4.5rem);
+    align-items: center;
+  }
+  .ideal__intro > * + * { margin-top: 1.3rem; }
+  .ideal__list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .ideal__list li {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 1rem 1.2rem;
+    background: var(--gray-darker);
+    border-left: 2px solid var(--gold);
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .ideal__list :global(svg) { color: var(--gold); flex: none; }
+
+  .why {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .why__card {
+    background: var(--white);
+    border: 1px solid var(--gray-border);
+    padding: 1.8rem;
+  }
+  .why__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    color: var(--gold);
+    border: 1px solid rgba(201, 162, 39, 0.4);
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+  }
+  .why__card h3 { font-size: 1.05rem; color: var(--black); margin-bottom: 0.4rem; }
+  .why__card p { font-size: 0.92rem; color: var(--color-text-soft); }
+
+  /* Partnership process */
+  .process__lead,
+  .models__lead {
+    max-width: 60ch;
+    margin: 1.5rem auto 0;
+    text-align: center;
+  }
+  .process {
+    list-style: none;
+    padding: 0;
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.25rem;
+  }
+  .process__step {
+    position: relative;
+    background: var(--white);
+    border: 1px solid var(--gray-border);
+    border-top: 3px solid var(--gold);
+    padding: 2rem 1.4rem 1.6rem;
+    transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+  .process__step:hover {
+    box-shadow: var(--shadow-card);
+    transform: translateY(-3px);
+  }
+  /* connector line between steps */
+  .process__step::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    right: -1.25rem;
+    width: 1.25rem;
+    height: 3px;
+    background: var(--gold);
+    opacity: 0.45;
+  }
+  .process__step:last-child::after { display: none; }
+  .process__num {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--gold-deep);
+    margin-bottom: 1rem;
+  }
+  .process__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    color: var(--gold);
+    background: var(--black);
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+  }
+  .process__step h3 { font-size: 1.02rem; color: var(--black); margin-bottom: 0.5rem; }
+  .process__step p { font-size: 0.88rem; color: var(--color-text-soft); }
+
+  /* Engagement models */
+  .models {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .models__card {
+    background: var(--gray-darker);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 2px solid var(--gold);
+    padding: 2rem 1.8rem;
+    transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+  .models__card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+  }
+  .models__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    color: var(--gold);
+    border: 1px solid rgba(201, 162, 39, 0.4);
+    border-radius: var(--radius);
+    margin-bottom: 1.1rem;
+  }
+  .models__card h3 { font-size: 1.1rem; color: var(--white); margin-bottom: 0.55rem; }
+  .models__card p { font-size: 0.9rem; color: rgba(255, 255, 255, 0.75); }
+  .models__points {
+    list-style: none;
+    padding: 0;
+    margin-top: 1.25rem;
+    display: grid;
+    gap: 0.55rem;
+  }
+  .models__points li {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .models__points :global(svg) { color: var(--gold); flex: none; }
+
+  /* FAQ */
+  .faq-wrap { max-width: 820px; }
+  .faq {
+    margin-top: 2.5rem;
+    display: grid;
+    gap: 1rem;
+  }
+  .faq__item {
+    background: var(--white);
+    border: 1px solid var(--gray-border);
+    border-radius: var(--radius);
+    transition: border-color var(--dur) var(--ease);
+  }
+  .faq__item[open] { border-color: var(--gold); }
+  .faq__item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    color: var(--black);
+  }
+  .faq__item summary::-webkit-details-marker { display: none; }
+  .faq__item summary:focus-visible {
+    outline: 2px solid var(--gold-deep);
+    outline-offset: 2px;
+  }
+  .faq__item summary :global(svg) {
+    color: var(--gold-deep);
+    flex: none;
+    transform: rotate(90deg);
+    transition: transform var(--dur) var(--ease);
+  }
+  .faq__item[open] summary :global(svg) { transform: rotate(-90deg); }
+  .faq__item p {
+    padding: 0 1.5rem 1.4rem;
+    font-size: 0.92rem;
+    color: var(--color-text-soft);
+    max-width: 68ch;
+  }
+
+  @media (max-width: 1024px) {
+    .process { grid-template-columns: repeat(3, 1fr); }
+    .process__step:nth-child(3)::after { display: none; }
+  }
+  @media (max-width: 900px) {
+    .support, .why { grid-template-columns: 1fr 1fr; }
+    .ideal { grid-template-columns: 1fr; }
+    .models { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 700px) {
+    .process { grid-template-columns: 1fr 1fr; }
+    .process__step::after { display: none; }
+  }
+  @media (max-width: 560px) {
+    .support, .why { grid-template-columns: 1fr; }
+    .ideal__list { grid-template-columns: 1fr; }
+    .process { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,211 @@
+---
+/**
+ * DrillCorp Resources horizontal lockup inspired by the supplied reference:
+ * a compact D/derrick monogram, white DRILLCORP wordmark on dark UI, and
+ * gold RESOURCES line underneath. `variant` swaps the neutral mark/word color.
+ */
+interface Props {
+  variant?: 'light' | 'dark';
+  class?: string;
+}
+
+const { variant = 'light', class: className = '' } = Astro.props;
+const neutralColor = variant === 'light' ? '#ffffff' : '#111111';
+const uid = Math.random().toString(36).slice(2, 8);
+const gradId = `logoGold-${uid}`;
+const clipId = `logoDRing-${uid}`;
+const dRingPath =
+  'M6 6H31.5C50.4 6 65 16.7 65 32C65 47.3 50.4 58 31.5 58H6V6ZM18 17.5V46.5H31.2C42.3 46.5 51.4 40.7 51.4 32C51.4 23.3 42.3 17.5 31.2 17.5H18Z';
+const resourceLetters = 'RESOURCES'.split('');
+---
+
+<a
+  href="/"
+  class:list={['logo', `logo--${variant}`, className]}
+  style={`--logo-word:${neutralColor}`}
+  aria-label="DrillCorp Resources home"
+>
+  <svg class="logo__mark" width="72" height="64" viewBox="0 0 72 64" fill="none" role="img" aria-hidden="true">
+    <defs>
+      <linearGradient id={gradId} x1="10" y1="56" x2="64" y2="18" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#a8821a" />
+        <stop offset="0.45" stop-color="#e0b733" />
+        <stop offset="1" stop-color="#f3e3ad" />
+      </linearGradient>
+      <clipPath id={clipId} clipPathUnits="userSpaceOnUse">
+        <path d={dRingPath} clip-rule="evenodd" />
+      </clipPath>
+    </defs>
+
+    <path d={dRingPath} fill={neutralColor} fill-rule="evenodd" />
+    <g clip-path={`url(#${clipId})`}>
+      <path
+        d="M3 40.5C17 48 41 45.7 68 31.5V64H3V40.5Z"
+        fill={`url(#${gradId})`}
+      />
+    </g>
+
+    <g stroke={`url(#${gradId})`} stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M32.2 9.4H39.8" stroke-width="3" />
+      <path d="M25.2 49.5L32.5 9.4" />
+      <path d="M46.8 49.5L39.5 9.4" />
+      <path d="M31.2 16.2H40.8" />
+      <path d="M29.9 23.8H42.1" />
+      <path d="M28.5 31.8H43.5" />
+      <path d="M27 40H45" />
+      <path d="M25.1 49.5H46.9" stroke-width="3" />
+      <path d="M30.1 16.2L42.1 23.8L28.5 31.8L45 40" stroke-width="1.8" />
+      <path d="M41.9 16.2L29.9 23.8L43.5 31.8L27 40" stroke-width="1.8" />
+    </g>
+  </svg>
+
+  <span class="logo__word">
+    <strong>DRILLCORP</strong>
+    <em aria-hidden="true">
+      {resourceLetters.map((letter) => <span>{letter}</span>)}
+    </em>
+  </span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-width: 0;
+  }
+
+  .logo__mark {
+    flex: none;
+    width: auto;
+    height: 3.25rem;
+  }
+
+  .logo__word {
+    display: grid;
+    gap: 0.16rem;
+    line-height: 1;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .logo__word strong {
+    color: var(--logo-word);
+    font-size: 1.62rem;
+    font-weight: 700;
+    line-height: 0.94;
+    letter-spacing: 0;
+  }
+
+  .logo__word em {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    align-items: center;
+    width: 100%;
+    color: var(--gold);
+    font-size: 0.84rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
+  .logo__word em span {
+    text-align: center;
+  }
+
+  .logo--header {
+    gap: 0.86rem;
+  }
+
+  .logo--header .logo__mark {
+    height: clamp(3.65rem, 4.7vw, 4.22rem);
+  }
+
+  .logo--header .logo__word {
+    gap: 0.24rem;
+    transform: translateY(-1px);
+  }
+
+  .logo--header .logo__word strong {
+    font-family: 'Arial Black', 'Inter', system-ui, sans-serif;
+    font-size: clamp(1.88rem, 1.28rem + 1.05vw, 2.32rem);
+    font-weight: 900;
+    line-height: 0.88;
+    letter-spacing: 0.01em;
+  }
+
+  .logo--header .logo__word em {
+    color: #c9a227;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: clamp(0.92rem, 0.58rem + 0.58vw, 1.16rem);
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  @media (max-width: 560px) {
+    .logo {
+      gap: 0.55rem;
+    }
+
+    .logo__mark {
+      height: 2.7rem;
+    }
+
+    .logo__word strong {
+      font-size: 1.24rem;
+    }
+
+    .logo__word em {
+      font-size: 0.66rem;
+    }
+
+    .logo--header {
+      gap: 0.64rem;
+    }
+
+    .logo--header .logo__mark {
+      height: 3.25rem;
+    }
+
+    .logo--header .logo__word {
+      gap: 0.18rem;
+    }
+
+    .logo--header .logo__word strong {
+      font-size: 1.52rem;
+      line-height: 0.9;
+    }
+
+    .logo--header .logo__word em {
+      font-size: 0.72rem;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .logo__mark {
+      height: 2.45rem;
+    }
+
+    .logo__word strong {
+      font-size: 1.08rem;
+    }
+
+    .logo__word em {
+      font-size: 0.6rem;
+    }
+
+    .logo--header .logo__mark {
+      height: 3rem;
+    }
+
+    .logo--header .logo__word strong {
+      font-size: 1.34rem;
+    }
+
+    .logo--header .logo__word em {
+      font-size: 0.64rem;
+    }
+  }
+</style>

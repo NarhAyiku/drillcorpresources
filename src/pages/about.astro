@@ -1,0 +1,320 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Feature from '../components/Feature.astro';
+import CTASection from '../components/CTASection.astro';
+import Icon from '../components/Icon.astro';
+
+const pillars = [
+  { title: 'Local Representation', icon: 'pin', desc: 'A credible, on-the-ground presence representing international partners across Ghana.' },
+  { title: 'Market Intelligence', icon: 'chart', desc: 'Current insight into projects, tenders, regulation, and stakeholder priorities.' },
+  { title: 'Stakeholder Engagement', icon: 'people', desc: 'Trusted relationships with operators, regulators, and government agencies.' },
+  { title: 'Project Coordination', icon: 'gauge', desc: 'Hands-on support to mobilize, execute, and deliver in-country.' },
+];
+
+const activities = [
+  {
+    title: 'Oil & Gas Consultancy Services',
+    icon: 'consultancy',
+    desc: 'Advisory across upstream, downstream, and mining energy projects — from market entry and local content strategy to tender positioning and regulatory navigation in Ghana and West Africa.',
+  },
+  {
+    title: 'Support Activities for Petroleum & Natural Gas Extraction',
+    icon: 'rig',
+    desc: 'In-country operational support for partners delivering field, well, and extraction services — coordinating mobilization, logistics, and on-the-ground execution to international standards.',
+  },
+  {
+    title: 'Management Consultancy Activities',
+    icon: 'doc',
+    desc: 'Structured business development, stakeholder management, and project coordination that help specialized providers operate efficiently and compliantly within the local market.',
+  },
+];
+
+const values = [
+  { title: 'Integrity', icon: 'handshake', desc: 'Transparent dealings with partners, regulators, and host communities at every stage.' },
+  { title: 'Local Excellence', icon: 'pin', desc: 'Genuine Ghanaian market knowledge and relationships that cannot be improvised.' },
+  { title: 'Technical Rigour', icon: 'gauge', desc: 'International standards of safety, quality, and performance held without compromise.' },
+  { title: 'Partnership', icon: 'people', desc: 'We succeed only when our partners win and deliver in-country.' },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="DrillCorp Resources is a Ghanaian oil and gas consultancy and business development company bridging global expertise and local opportunity across Ghana and West Africa."
+  keywords="oil and gas consultancy Ghana, energy business development Ghana, local content support Ghana, West Africa energy partner"
+>
+  <PageBanner
+    eyebrow="About DrillCorp Resources"
+    title="Bridging Global Expertise & Local Opportunity"
+    intro="A Ghanaian oil and gas consultancy and business development company partnering with world-class service providers to support upstream, downstream, and mining energy projects."
+    crumb="About"
+  />
+
+  <!-- Overview -->
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <SectionHeading eyebrow="Company Overview" title="Who We Are" />
+        <figure class="overview-media">
+          <img
+            src="/images/refinery-tanks.jpg"
+            alt="Energy infrastructure and tank farm operations"
+            loading="lazy"
+            width="1280"
+            height="853"
+            onerror="this.remove()"
+          />
+        </figure>
+      </div>
+      <div class="split__body reveal">
+        <p class="lead">
+          DrillCorp Resources helps international companies navigate opportunities in Ghana
+          and West Africa through strategic partnerships, market intelligence, stakeholder
+          engagement, local content support, business development, and project coordination.
+        </p>
+        <p>
+          We are not a generic trading company or broker. We are a focused energy partner
+          with genuine local knowledge, real industry relationships, and a clear
+          understanding of how upstream, downstream, and mining projects are won and
+          delivered in Ghana. Our role is to make it easier for specialized service and
+          technology providers to enter and succeed in the market.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission / Vision -->
+  <section class="section section--surface">
+    <div class="container mv">
+      <article class="mv__card reveal">
+        <span class="mv__icon"><Icon name="spark" size={28} /></span>
+        <h3>Our Mission</h3>
+        <p>
+          To connect world-class oilfield, fuel integrity, and mining technology companies
+          with high-value opportunities across Ghana and West Africa — delivering local
+          value while upholding international standards of safety, quality, and performance.
+        </p>
+      </article>
+      <article class="mv__card reveal">
+        <span class="mv__icon"><Icon name="globe" size={28} /></span>
+        <h3>Our Vision</h3>
+        <p>
+          To be the most trusted local partner for international service providers
+          participating in Ghana’s energy future — from the Voltaian Basin’s first onshore
+          well to downstream fuel integrity and mining fuel management.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Local expertise -->
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Local Expertise" title="The Partnership Model" align="center" />
+      <p class="model-lead lead">
+        We integrate with our partners as their in-country team — representing their
+        capabilities, protecting their interests, and accelerating their access to the
+        right people and projects.
+      </p>
+      <div class="pillars">
+        {pillars.map((p) => (
+          <div class="reveal"><Feature {...p} tone="light" center /></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Registered Business Activities -->
+  <section class="section section--surface reveal">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Credentials"
+        title="Registered Business Activities"
+        align="center"
+      />
+      <p class="model-lead lead">
+        DrillCorp Resources is formally registered to operate across the energy value chain in
+        Ghana — giving partners a compliant, credible entity to work through from day one.
+      </p>
+      <div class="activities">
+        {activities.map((a, i) => (
+          <article class="activity">
+            <span class="activity__no">{String(i + 1).padStart(2, '0')}</span>
+            <span class="activity__icon"><Icon name={a.icon} size={26} /></span>
+            <h3 class="activity__title">{a.title}</h3>
+            <p class="activity__desc">{a.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- What We Stand For -->
+  <section class="section section--dark reveal">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Our Principles"
+        title="What We Stand For"
+        align="center"
+        light
+      />
+      <div class="values">
+        {values.map((v) => (
+          <Feature {...v} tone="dark" center />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    heading="Let’s Build Something Local"
+    text="Talk to DrillCorp Resources about representing your capabilities in Ghana and West Africa."
+    ctaLabel="Start a Conversation"
+  />
+</BaseLayout>
+
+<style>
+  .split {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(1.5rem, 1rem + 3vw, 4rem);
+  }
+  .split__body > * + * {
+    margin-top: 1.2rem;
+  }
+  .split__body :global(p):not(.lead) {
+    color: var(--color-text-soft);
+  }
+  .mv {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.6rem;
+  }
+  .mv__card {
+    background: var(--white);
+    border: 1px solid var(--gray-border);
+    border-top: 3px solid var(--gold);
+    padding: 2.4rem;
+  }
+  .mv__icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    background: var(--black);
+    color: var(--gold);
+    border-radius: var(--radius);
+    margin-bottom: 1.2rem;
+  }
+  .mv__card h3 {
+    font-size: var(--text-h3);
+    color: var(--black);
+    margin-bottom: 0.8rem;
+  }
+  .mv__card p {
+    color: var(--color-text-soft);
+  }
+  .model-lead {
+    margin: 1.5rem auto 0;
+    text-align: center;
+    max-width: 64ch;
+  }
+  .pillars {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* Overview media */
+  .overview-media {
+    margin-top: 1.8rem;
+    position: relative;
+    aspect-ratio: 3 / 2;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background:
+      linear-gradient(135deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.65)),
+      var(--black);
+    box-shadow: var(--shadow-card);
+  }
+  .overview-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--gray-border);
+    border-radius: var(--radius);
+    pointer-events: none;
+  }
+  .overview-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Registered Business Activities */
+  .activities {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .activity {
+    position: relative;
+    background: var(--white);
+    border: 1px solid var(--gray-border);
+    border-top: 3px solid var(--gold);
+    padding: 2.2rem;
+  }
+  .activity__no {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    color: var(--gold-deep);
+    margin-bottom: 1rem;
+  }
+  .activity__icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    background: var(--black);
+    color: var(--gold);
+    border-radius: var(--radius);
+    margin-bottom: 1.1rem;
+  }
+  .activity__title {
+    font-size: var(--text-h3);
+    color: var(--black);
+    margin-bottom: 0.7rem;
+    line-height: 1.25;
+  }
+  .activity__desc {
+    color: var(--color-text-soft);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  /* What We Stand For */
+  .values {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 900px) {
+    .split,
+    .mv { grid-template-columns: 1fr; }
+    .pillars { grid-template-columns: 1fr 1fr; }
+    .activities { grid-template-columns: 1fr; }
+    .values { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .pillars { grid-template-columns: 1fr; }
+    .values { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,99 @@
+---
+/**
+ * Gold "let's talk" CTA band used at the bottom of most pages.
+ */
+import Icon from './Icon.astro';
+import Button from './Button.astro';
+import { CONTACT } from '../config/site';
+
+interface Props {
+  heading?: string;
+  text?: string;
+  ctaLabel?: string;
+}
+const {
+  heading = "Let's Discuss Your Project",
+  text = 'Whether you are an operator, oilfield service company, government agency, mining company, fuel marketer, depot operator, or technology provider, DrillCorp Resources is ready to support your success in West Africa.',
+  ctaLabel = 'Schedule a Consultation',
+} = Astro.props;
+---
+
+<section class="cta">
+  <div class="container cta__inner">
+    <div class="cta__lead">
+      <span class="cta__badge"><Icon name="phone" size={26} /></span>
+      <div>
+        <h2 class="cta__heading">{heading}</h2>
+        <p class="cta__text">{text}</p>
+      </div>
+    </div>
+    <div class="cta__actions">
+      <a class="cta__contact" href={CONTACT.phoneHref}>
+        <Icon name="phone" size={18} />{CONTACT.phone}
+      </a>
+      <a class="cta__contact" href={`mailto:${CONTACT.email}`}>
+        <Icon name="mail" size={18} />{CONTACT.email}
+      </a>
+      <Button href="/contact/" variant="dark">{ctaLabel}</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    background: var(--gold);
+    color: var(--black);
+    padding-block: clamp(3rem, 2rem + 4vw, 4.5rem);
+  }
+  .cta__inner {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .cta__lead {
+    display: flex;
+    gap: 1.4rem;
+    align-items: flex-start;
+  }
+  .cta__badge {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    flex: none;
+    border: 2px solid rgba(17, 17, 17, 0.3);
+    border-radius: 50%;
+  }
+  .cta__heading {
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.1rem);
+  }
+  .cta__text {
+    margin-top: 0.6rem;
+    font-size: 0.96rem;
+    max-width: 52ch;
+    color: rgba(17, 17, 17, 0.82);
+  }
+  .cta__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    align-items: flex-start;
+  }
+  .cta__contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-weight: 600;
+    font-size: 1.02rem;
+  }
+  .cta__contact:hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 860px) {
+    .cta__inner {
+      grid-template-columns: 1fr;
+      gap: 1.8rem;
+    }
+  }
+</style>

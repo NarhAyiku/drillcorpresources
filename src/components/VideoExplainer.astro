@@ -1,0 +1,120 @@
+---
+/**
+ * VideoExplainer — Manim-rendered explainer / ambient video.
+ *
+ * Sources MP4 + WebM with a poster frame from /public/videos/<slug>.* and the
+ * dimensions/metadata in /public/videos/manifest.json. Two modes:
+ *   - explainer (default): poster + controls, preload="none", click to play
+ *   - ambient: muted autoplay loop (decorative backdrop), no controls
+ *
+ * Respects prefers-reduced-motion (ambient falls back to the static poster) and
+ * lazy-starts ambient playback only while on-screen.
+ */
+import manifest from '../../public/videos/manifest.json';
+
+interface Props {
+  slug: string;
+  title: string;
+  mode?: 'explainer' | 'ambient';
+  captions?: string;        // optional .vtt path
+  reveal?: boolean;         // opt into the site's scroll-reveal
+  class?: string;
+}
+
+const {
+  slug,
+  title,
+  mode = 'explainer',
+  captions,
+  reveal = false,
+  class: className = '',
+} = Astro.props;
+
+const entry = (manifest as Record<string, any>)[slug];
+if (!entry) {
+  throw new Error(
+    `VideoExplainer: no manifest entry for "${slug}". Run \`npm run anim:render\`.`,
+  );
+}
+
+const { mp4, webm, poster, width, height } = entry;
+const ambient = mode === 'ambient';
+---
+
+<figure
+  class:list={['video-explainer', { reveal }, className]}
+  data-mode={mode}
+>
+  <video
+    class="video-explainer__media"
+    width={width}
+    height={height}
+    poster={poster}
+    preload={ambient ? 'auto' : 'none'}
+    controls={!ambient}
+    playsinline
+    muted={ambient}
+    loop={ambient}
+    autoplay={ambient}
+    aria-label={title}
+  >
+    <source src={webm} type="video/webm" />
+    <source src={mp4} type="video/mp4" />
+    {captions && (
+      <track kind="captions" src={captions} srclang="en" label="English" default />
+    )}
+  </video>
+  <figcaption class="sr-only">{title}</figcaption>
+</figure>
+
+<style>
+  .video-explainer {
+    position: relative;
+    margin: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--black);
+    box-shadow: var(--shadow-card);
+    border: 1px solid rgba(201, 162, 39, 0.18);
+  }
+  .video-explainer__media {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  /* Ambient loops sit flush — no card chrome */
+  .video-explainer[data-mode='ambient'] {
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
+  }
+</style>
+
+<script>
+  // Ambient loops are decorative: under reduced-motion show only the poster;
+  // otherwise gate playback on visibility to save battery/CPU.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document
+    .querySelectorAll<HTMLVideoElement>('.video-explainer[data-mode="ambient"] video')
+    .forEach((v) => {
+      if (reduce) {
+        v.removeAttribute('autoplay');
+        v.autoplay = false;
+        v.pause();
+        return;
+      }
+      if (!('IntersectionObserver' in window)) return;
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) v.play().catch(() => {});
+            else v.pause();
+          }
+        },
+        { threshold: 0.25 },
+      );
+      io.observe(v);
+    });
+</script>

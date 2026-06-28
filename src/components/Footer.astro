@@ -1,0 +1,133 @@
+---
+/**
+ * Site footer — logo + tagline, quick links, services list, contact details,
+ * and copyright line.
+ */
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { SITE, CONTACT, NAV_LINKS, SERVICES } from '../config/site';
+---
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <Logo variant="light" />
+      <p class="footer__tagline">{SITE.tagline}</p>
+    </div>
+
+    <div class="footer__col">
+      <h3 class="footer__title">Quick Links</h3>
+      <ul>
+        {NAV_LINKS.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h3 class="footer__title">Our Services</h3>
+      <ul>
+        {SERVICES.map((s) => <li><a href={`/services/#${s.slug}`}>{s.title}</a></li>)}
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h3 class="footer__title">Contact Us</h3>
+      <ul class="footer__contact">
+        <li><Icon name="location" size={17} /><span>{CONTACT.location}</span></li>
+        <li><Icon name="phone" size={17} /><a href={CONTACT.phoneHref}>{CONTACT.phone}</a></li>
+        <li><Icon name="mail" size={17} /><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+        <li><Icon name="mail" size={17} /><a href={`mailto:${CONTACT.partnershipsEmail}`}>{CONTACT.partnershipsEmail}</a></li>
+        <li><Icon name="globe" size={17} /><span>{CONTACT.website}</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__bar">
+    <div class="container footer__bar-inner">
+      <p>© {SITE.copyrightYear} {SITE.name}. All Rights Reserved.</p>
+      <p class="footer__bar-links">
+        <a href="/privacy/">Privacy Policy</a>
+        <span>|</span>
+        <a href="/terms/">Terms of Use</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--black);
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .footer__grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1.2fr 1.5fr;
+    gap: 2.5rem;
+    padding-block: clamp(3rem, 2rem + 3vw, 4.5rem);
+  }
+  .footer__tagline {
+    margin-top: 1.2rem;
+    max-width: 26ch;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+  .footer__title {
+    color: var(--gold);
+    font-size: 0.82rem;
+    letter-spacing: 0.14em;
+    margin-bottom: 1.2rem;
+  }
+  .footer__col ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.7rem;
+  }
+  .footer__col a:hover {
+    color: var(--gold);
+  }
+  .footer__col li {
+    font-size: 0.9rem;
+  }
+  .footer__contact li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+  }
+  .footer__contact :global(svg) {
+    color: var(--gold);
+    flex: none;
+    margin-top: 2px;
+  }
+  .footer__bar {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .footer__bar-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.4rem;
+    font-size: 0.82rem;
+  }
+  .footer__bar-links {
+    display: flex;
+    gap: 0.8rem;
+  }
+  .footer__bar-links a:hover {
+    color: var(--gold);
+  }
+  @media (max-width: 880px) {
+    .footer__grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+  }
+  @media (max-width: 540px) {
+    .footer__grid {
+      grid-template-columns: 1fr;
+    }
+    .footer__bar-inner {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+</style>

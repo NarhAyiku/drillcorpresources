@@ -1,0 +1,493 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import CTASection from '../components/CTASection.astro';
+import VideoExplainer from '../components/VideoExplainer.astro';
+import { VOLTAIAN_AREAS } from '../config/site';
+
+const facts = [
+  { icon: 'people', title: 'GNPC Explorco', sub: 'Project Operator' },
+  { icon: 'milestone', title: 'First Onshore Well', sub: 'Historic Milestone' },
+  { icon: 'chart', title: 'Emerging Opportunities', sub: 'High Potential' },
+  { icon: 'handshake', title: 'Local Partnership Support', sub: 'For Global Companies' },
+];
+
+const timeline = [
+  {
+    icon: 'doc',
+    phase: 'Phase 01',
+    title: 'Exploration Preparation',
+    when: 'Underway',
+    desc: 'Geological assessment, technical planning, and mobilisation of the service ecosystem ahead of spud — including the partner outreach DrillCorp is supporting.',
+  },
+  {
+    icon: 'rig',
+    phase: 'Phase 02',
+    title: 'First Onshore Well',
+    when: 'Planned: late 2026–early 2027',
+    desc: 'Drilling of Ghana’s first modern onshore exploration well under GNPC Explorco, requiring mud logging, wireline, coring, solids control, and cementing capability.',
+  },
+  {
+    icon: 'chart',
+    phase: 'Phase 03',
+    title: 'Appraisal & Data Evaluation',
+    when: 'Following first well',
+    desc: 'Analysis of well results, formation evaluation, and integration of new subsurface data to de-risk the wider basin and define forward exploration priorities.',
+  },
+  {
+    icon: 'milestone',
+    phase: 'Phase 04',
+    title: 'Future Development Potential',
+    when: 'Long-term horizon',
+    desc: 'Should results prove favourable, the basin opens a multi-year pipeline of appraisal, development, and supporting infrastructure opportunities.',
+  },
+];
+
+const significance = [
+  {
+    icon: 'milestone',
+    title: 'A Historic First',
+    desc: 'The campaign aims to deliver Ghana’s first modern onshore petroleum exploration well — a defining moment for the country’s upstream sector.',
+  },
+  {
+    icon: 'mining',
+    title: 'De-risking a Frontier Basin',
+    desc: 'New subsurface data from a frontier basin reduces uncertainty and can unlock further exploration across one of West Africa’s large under-explored onshore areas.',
+  },
+  {
+    icon: 'people',
+    title: 'Local Content & Capacity',
+    desc: 'A sustained onshore programme builds Ghanaian skills, supply chains, and technical capability, strengthening long-term local participation in the industry.',
+  },
+  {
+    icon: 'chart',
+    title: 'Long-Term Development Potential',
+    desc: 'Success would seed a durable pipeline of appraisal and development activity, supporting national energy goals and economic value for years to come.',
+  },
+];
+
+const geology = [
+  'Extensive frontier basin spanning approximately 104,000 km² across central Ghana.',
+  'Proven petroleum system elements indicating the presence of source, reservoir, and seal components.',
+  'Predominantly under-explored onshore terrain offering significant greenfield exploration upside.',
+  'Onshore setting that can simplify access, logistics, and phased development relative to deep-water operations.',
+];
+---
+
+<BaseLayout
+  title="Voltaian Basin"
+  description="DrillCorp Resources is positioning international service providers for Ghana’s first modern onshore exploration well in the Voltaian Basin, led by GNPC Explorco."
+  keywords="Voltaian Basin, GNPC Explorco, onshore exploration Ghana, mud logging Ghana, wireline logging Ghana, solids control Ghana, cementing services Ghana"
+>
+  <PageBanner
+    eyebrow="Voltaian Basin Opportunity"
+    title="Supporting Ghana’s Historic First Onshore Exploration Well"
+    intro="Positioning international service providers for opportunities associated with the Voltaian Basin exploration campaign and future upstream developments."
+    crumb="Voltaian Basin"
+  />
+
+  <!-- Overview -->
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <SectionHeading eyebrow="The Opportunity" title="Ghana’s Next Energy Frontier" />
+      </div>
+      <div class="split__body reveal">
+        <p class="lead">
+          The Voltaian Basin represents one of Ghana’s most significant upstream
+          opportunities and is expected to host the country’s first modern onshore
+          petroleum exploration well under the leadership of GNPC Explorco.
+        </p>
+        <p>
+          Covering approximately 104,000 km² with proven petroleum system elements and high
+          exploration potential, the basin marks a landmark moment for Ghana’s energy
+          sector. DrillCorp Resources is actively positioning to support operators and
+          technical service providers participating in this campaign — and in the future
+          developments it will unlock.
+        </p>
+      </div>
+    </div>
+
+    <div class="container reveal">
+      <figure class="feature">
+        <img
+          src="/images/voltaian-landscape.jpg"
+          alt="Voltaian Basin onshore landscape in Ghana"
+          loading="lazy"
+          width="1280"
+          height="853"
+          onerror="this.remove()"
+        />
+        <figcaption class="feature__caption">
+          <span class="eyebrow">Voltaian Basin · Central Ghana</span>
+          <strong>An onshore frontier of national significance</strong>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Key facts strip -->
+  <section class="section--dark facts">
+    <div class="container facts__grid">
+      {facts.map((f) => (
+        <div class="fact">
+          <span class="fact__icon"><Icon name={f.icon} size={30} /></span>
+          <strong>{f.title}</strong>
+          <span class="fact__sub">{f.sub}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Priority areas -->
+  <section class="section section--surface">
+    <div class="container">
+      <SectionHeading eyebrow="Priority Partnership Areas" title="Where We Are Seeking Partners" align="center" />
+      <div class="areas">
+        {VOLTAIAN_AREAS.map((a) => (
+          <article class="area reveal">
+            <span class="area__icon"><Icon name={a.icon} size={28} /></span>
+            <h3>{a.title}</h3>
+            <p>{a.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Campaign timeline -->
+  <section class="section section--dark timeline-section">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Campaign Timeline"
+        title="The Path of the Exploration Programme"
+        align="center"
+        light
+      />
+      <div class="timeline-film reveal">
+        <VideoExplainer
+          slug="voltaian-timeline"
+          title="Animated overview of the Voltaian Basin exploration programme — the four phases from exploration preparation to future development potential."
+        />
+      </div>
+      <ol class="timeline">
+        {timeline.map((t) => (
+          <li class="tl reveal">
+            <span class="tl__icon"><Icon name={t.icon} size={26} /></span>
+            <div class="tl__body">
+              <span class="tl__phase">{t.phase}</span>
+              <h3 class="tl__title">{t.title}</h3>
+              <span class="tl__when">{t.when}</span>
+              <p class="tl__desc">{t.desc}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Geology & petroleum system -->
+  <section class="section section--surface">
+    <div class="container split">
+      <div class="reveal">
+        <SectionHeading eyebrow="Geology & Petroleum System" title="A Credible Frontier Play" />
+      </div>
+      <div class="reveal">
+        <p class="lead geology__lead">
+          The Voltaian Basin combines genuine scale with proven petroleum system elements,
+          making it one of West Africa’s most compelling onshore exploration frontiers.
+        </p>
+        <ul class="geology">
+          {geology.map((g) => (
+            <li class="geology__item">
+              <span class="geology__mark"><Icon name="spark" size={18} /></span>
+              <span>{g}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why it matters -->
+  <section class="section">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Why It Matters"
+        title="The Significance of This Campaign"
+        align="center"
+      />
+      <div class="significance">
+        {significance.map((s) => (
+          <article class="sig reveal">
+            <span class="sig__icon"><Icon name={s.icon} size={26} /></span>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA for providers -->
+  <section class="section provider">
+    <div class="container provider__inner reveal">
+      <div>
+        <span class="eyebrow">For International Service Providers</span>
+        <h2 class="provider__title">Participate in a Landmark Campaign</h2>
+        <p>
+          We welcome discussions with qualified mud logging, wireline, coring, solids
+          control, and cementing service providers ready to bring world-class capability to
+          Ghana’s upstream sector.
+        </p>
+      </div>
+      <Button href="/contact/" variant="gold">Explore Partnership Opportunities</Button>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>
+
+<style>
+  .split {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(1.5rem, 1rem + 3vw, 4rem);
+  }
+  .split__body > * + * { margin-top: 1.2rem; }
+  .split__body :global(p):not(.lead) { color: var(--color-text-soft); }
+
+  .facts { padding-block: clamp(2.5rem, 2rem + 2vw, 3.5rem); }
+  .facts__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  .fact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.5rem;
+    padding-inline: 0.5rem;
+  }
+  .fact + .fact { border-left: 1px solid rgba(255, 255, 255, 0.08); }
+  .fact__icon { color: var(--gold); margin-bottom: 0.4rem; }
+  .fact strong {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    color: var(--white);
+    font-size: 0.98rem;
+    letter-spacing: 0.04em;
+  }
+  .fact__sub { font-size: 0.82rem; color: rgba(255, 255, 255, 0.72); }
+
+  .areas {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .area {
+    background: var(--white);
+    border: 1px solid var(--gray-border);
+    border-bottom: 3px solid var(--gold);
+    padding: 2rem 1.8rem;
+  }
+  .area__icon {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    background: var(--black);
+    color: var(--gold);
+    border-radius: var(--radius);
+    margin-bottom: 1.2rem;
+  }
+  .area h3 { font-size: var(--text-h3); color: var(--black); margin-bottom: 0.6rem; }
+  .area p { color: var(--color-text-soft); font-size: 0.95rem; }
+
+  .provider__inner {
+    display: grid;
+    grid-template-columns: 1.4fr auto;
+    gap: 2.5rem;
+    align-items: center;
+    background: var(--black);
+    color: var(--white);
+    padding: clamp(2rem, 1.5rem + 2vw, 3.2rem);
+  }
+  .provider__title { font-size: var(--text-h2); margin: 0.7rem 0 1rem; }
+  .provider__inner p { color: rgba(255, 255, 255, 0.72); max-width: 60ch; }
+
+  /* Feature image */
+  .feature {
+    position: relative;
+    margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background:
+      linear-gradient(135deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.15)),
+      linear-gradient(160deg, var(--black) 0%, var(--gray-darker, #1a1a1a) 100%);
+    min-height: clamp(220px, 38vw, 460px);
+    display: flex;
+    align-items: flex-end;
+    border: 1px solid var(--gray-border);
+  }
+  .feature img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+  .feature__caption {
+    position: relative;
+    z-index: 1;
+    padding: clamp(1.4rem, 1rem + 2vw, 2.6rem);
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.78), transparent);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .feature__caption strong {
+    font-family: var(--font-display);
+    color: var(--white);
+    font-size: clamp(1.2rem, 1rem + 1vw, 1.7rem);
+    line-height: 1.2;
+  }
+  .feature__caption .eyebrow { color: var(--gold); }
+
+  /* Animated explainer above the static timeline */
+  .timeline-film {
+    margin: 3rem auto 0;
+    max-width: 920px;
+  }
+
+  /* Timeline */
+  .timeline {
+    margin-top: 3rem;
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 26px;
+    top: 12px;
+    bottom: 12px;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.12);
+  }
+  .tl {
+    position: relative;
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    gap: 1.5rem;
+    padding-block: 1.6rem;
+  }
+  .tl + .tl { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+  .tl__icon {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    background: var(--black);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    border-radius: 50%;
+  }
+  .tl__phase {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    color: var(--gold);
+  }
+  .tl__title {
+    font-size: var(--text-h3);
+    color: var(--white);
+    margin: 0.25rem 0 0.35rem;
+  }
+  .tl__when {
+    display: inline-block;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.72);
+    margin-bottom: 0.6rem;
+  }
+  .tl__desc { color: rgba(255, 255, 255, 0.72); font-size: 0.95rem; max-width: 64ch; }
+
+  /* Geology */
+  .geology__lead { margin-bottom: 1.6rem; }
+  .geology { list-style: none; padding: 0; display: grid; gap: 1rem; }
+  .geology__item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.9rem;
+    align-items: start;
+    color: var(--color-text-soft);
+    font-size: 0.97rem;
+  }
+  .geology__mark {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    background: var(--black);
+    color: var(--gold);
+    border-radius: var(--radius);
+    flex-shrink: 0;
+  }
+
+  /* Why it matters */
+  .significance {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .sig {
+    background: var(--white);
+    border: 1px solid var(--gray-border);
+    border-left: 3px solid var(--gold);
+    padding: 2rem 1.8rem;
+  }
+  .sig__icon {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    background: var(--black);
+    color: var(--gold);
+    border-radius: var(--radius);
+    margin-bottom: 1.1rem;
+  }
+  .sig h3 { font-size: var(--text-h3); color: var(--black); margin-bottom: 0.5rem; }
+  .sig p { color: var(--color-text-soft); font-size: 0.95rem; }
+
+  @media (max-width: 900px) {
+    .split { grid-template-columns: 1fr; }
+    .facts__grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .fact:nth-child(odd) { border-left: none; }
+    .areas { grid-template-columns: 1fr 1fr; }
+    .provider__inner { grid-template-columns: 1fr; }
+    .significance { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .facts__grid,
+    .areas { grid-template-columns: 1fr; }
+    .fact + .fact { border-left: none; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); }
+    .tl { grid-template-columns: 44px 1fr; gap: 1rem; }
+    .tl__icon { width: 44px; height: 44px; }
+    .timeline::before { left: 21px; }
+  }
+</style>

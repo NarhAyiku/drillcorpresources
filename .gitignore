@@ -1,0 +1,19 @@
+# build output
+dist/
+# dependencies
+node_modules/
+# generated types
+.astro/
+# environment variables
+.env
+.env.production
+# macOS
+.DS_Store
+# logs
+npm-debug.log*
+# manim animation toolchain (rendered outputs in public/videos/ ARE committed)
+animations/.venv/
+animations/.buildtmp/
+animations/media/
+animations/**/__pycache__/
+animations/.ruff_cache/

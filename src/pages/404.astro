@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import { NAV_LINKS } from '../config/site';
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="The page you’re looking for could not be found. Explore DrillCorp Resources’ services, partnerships, and the Voltaian Basin opportunity."
+>
+  <section class="notfound">
+    <div class="notfound__glow"></div>
+    <div class="container notfound__inner">
+      <span class="notfound__code">404</span>
+      <h1 class="notfound__title">Page Not Found</h1>
+      <p class="notfound__text">
+        The page you’re looking for may have moved or no longer exists. Let’s get you back on
+        track.
+      </p>
+      <div class="notfound__actions">
+        <Button href="/" variant="gold">Back to Home</Button>
+        <Button href="/contact/" variant="outline">Contact Us</Button>
+      </div>
+      <nav class="notfound__links" aria-label="Site pages">
+        {NAV_LINKS.filter((l) => l.href !== '/').map((l) => <a href={l.href}>{l.label}</a>)}
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    position: relative;
+    background: var(--black);
+    color: var(--white);
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding-block: var(--space-section);
+  }
+  .notfound__glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(55% 90% at 70% 30%, rgba(201, 162, 39, 0.22), transparent 60%);
+  }
+  .notfound__inner {
+    position: relative;
+    text-align: center;
+  }
+  .notfound__code {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(5rem, 3rem + 14vw, 12rem);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--gold);
+    display: block;
+  }
+  .notfound__title {
+    font-size: var(--text-h2);
+    margin-top: 0.5rem;
+  }
+  .notfound__text {
+    margin: 1rem auto 2rem;
+    max-width: 46ch;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .notfound__actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .notfound__links {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+  }
+  .notfound__links a {
+    color: rgba(255, 255, 255, 0.74);
+  }
+  .notfound__links a:hover {
+    color: var(--gold);
+  }
+</style>

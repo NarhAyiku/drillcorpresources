@@ -1,0 +1,9 @@
+{
+  "voltaian-timeline": {
+    "mp4": "/videos/voltaian-timeline.mp4",
+    "webm": "/videos/voltaian-timeline.webm",
+    "poster": "/videos/voltaian-timeline.jpg",
+    "width": 1920, "height": 1080, "fps": 30,
+    "durationSec": 18.200000, "bytesMp4": 350430, "bytesWebm": 481922
+  }
+}

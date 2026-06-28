@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="46" viewBox="0 0 40 46" fill="none">
+  <!-- D plate: vertical spine + bowl -->
+  <path
+    d="M6.5 3.5 V42.5 H19 C30 42.5 36.5 35 36.5 23 C36.5 11 30 3.5 19 3.5 Z"
+    fill="none"
+    stroke="#c9a227"
+    stroke-width="3"
+    stroke-linejoin="round"
+  />
+  <!-- Derrick mast inside the bowl: tapering A-frame tower -->
+  <g stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- crown block -->
+    <path d="M20.4 9 H25.6" stroke-width="2.4" />
+    <!-- two mast legs converging to the crown -->
+    <path d="M17 36 L20.6 9" />
+    <path d="M29 36 L25.4 9" />
+    <!-- cross bracing (ladder rungs) -->
+    <path d="M20.1 13 H25.9" />
+    <path d="M19.4 19 H26.6" />
+    <path d="M18.6 26 H27.4" />
+    <!-- ground / drill floor -->
+    <path d="M15.5 36 H30.5" stroke-width="2.4" />
+  </g>
+</svg>
