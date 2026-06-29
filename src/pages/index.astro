@@ -108,7 +108,7 @@ const SECTORS = [
             <strong>104,000<span class="about__stat-unit">km²</span></strong>
             <span>Voltaian Basin exploration footprint</span>
           </div>
-          <div class="about__stat about__stat--gold">
+          <div class="about__stat">
             <strong>1st</strong>
             <span>Modern onshore exploration well in Ghana</span>
           </div>
@@ -375,7 +375,7 @@ const SECTORS = [
     gap: 0.9rem;
   }
   .about__stat {
-    background: var(--gray-light);
+    background: var(--black);
     border-left: 3px solid var(--gold);
     padding: 1.4rem 1.4rem;
     transition:
@@ -393,7 +393,7 @@ const SECTORS = [
     font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
     line-height: 1;
     white-space: nowrap;
-    color: var(--black);
+    color: var(--gold);
   }
   .about__stat-unit {
     font-size: 0.55em;
@@ -403,15 +403,6 @@ const SECTORS = [
     display: block;
     margin-top: 0.4rem;
     font-size: 0.92rem;
-    color: var(--color-text-soft);
-  }
-  .about__stat--gold {
-    background: var(--black);
-  }
-  .about__stat--gold strong {
-    color: var(--gold);
-  }
-  .about__stat--gold > span {
     color: rgba(255, 255, 255, 0.7);
   }
 
