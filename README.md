@@ -1,10 +1,45 @@
-# DrillCorp Resources — Website
+<div align="center">
 
-Premium corporate website for **DrillCorp Resources**, a Ghanaian oil & gas consultancy
-partnering with world-class oilfield service companies across Ghana and West Africa.
+<img src=".github/readme/badge.webp" alt="DrillCorp Resources logo" width="96">
 
-Built with **Astro** (static, no runtime JS framework) — black & gold "dark luxury energy
-brand" direction, fully responsive, SEO-ready.
+# DrillCorp Resources
+
+**Partnering with world-class oilfield service companies.**
+
+[**drillcorpresources.com**](https://www.drillcorpresources.com) &nbsp;·&nbsp; [Services](https://www.drillcorpresources.com/services/) &nbsp;·&nbsp; [Partner with DrillCorp](https://www.drillcorpresources.com/partnerships/)
+
+<br>
+
+<img src=".github/readme/hero.webp" alt="DrillCorp Resources home page with an oil rig at sunset" width="100%">
+
+</div>
+
+## End-to-end energy solutions
+
+<img src=".github/readme/services.webp" alt="Six energy services, from drilling partnerships to fuel monitoring" width="100%">
+
+DrillCorp helps international oilfield companies work in Ghana and West Africa, from drilling partnerships to fuel monitoring.
+
+## Everything partners need on the ground
+
+<img src=".github/readme/partners.webp" alt="What DrillCorp offers its partners" width="100%">
+
+Companies new to Ghana can see what DrillCorp handles for them.
+
+## Sharp on every screen
+
+<img src=".github/readme/phones.webp" alt="DrillCorp Resources on a phone" width="100%">
+
+**Built with** Astro.
+
+<br>
+
+<details>
+<summary><b>Under the hood</b> (for developers)</summary>
+
+<br>
+
+Built with **Astro** as a static site, with no runtime JavaScript framework.
 
 ## Pages
 
@@ -47,3 +82,5 @@ photography, drop optimized images into `src/assets/` and swap the background in
 
 Static `dist/` served via nginx on the production box; domain `drillcorpresources.com`
 with certbot SSL. See the project plan for the full go-live checklist.
+
+</details>
