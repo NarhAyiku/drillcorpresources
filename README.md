@@ -1,38 +1,43 @@
-<div align="center">
-
-<img src=".github/readme/badge.webp" alt="DrillCorp Resources logo" width="96">
-
-# DrillCorp Resources
-
-**Partnering with world-class oilfield service companies.**
-
-[**drillcorpresources.com**](https://www.drillcorpresources.com) &nbsp;·&nbsp; [Services](https://www.drillcorpresources.com/services/) &nbsp;·&nbsp; [Partner with DrillCorp](https://www.drillcorpresources.com/partnerships/)
-
-<br>
-
 <img src=".github/readme/hero.webp" alt="DrillCorp Resources home page with an oil rig at sunset" width="100%">
 
-</div>
+<h1 align="center">DrillCorp Resources</h1>
 
-## End-to-end energy solutions
+<p align="center"><b>Your trusted local partner in Ghana's energy sector.</b><br>
+<a href="https://www.drillcorpresources.com">drillcorpresources.com</a></p>
 
-<img src=".github/readme/services.webp" alt="Six energy services, from drilling partnerships to fuel monitoring" width="100%">
+<table>
+<tr>
+<td align="center" width="33%"><h3>104,000 km²</h3>Voltaian Basin exploration footprint</td>
+<td align="center" width="33%"><h3>1st</h3>modern onshore exploration well in Ghana</td>
+<td align="center" width="33%"><h3>6</h3>service and technology focus areas</td>
+</tr>
+</table>
 
-DrillCorp helps international oilfield companies work in Ghana and West Africa, from drilling partnerships to fuel monitoring.
+## What DrillCorp does
 
-## Everything partners need on the ground
+DrillCorp Resources connects international oilfield service companies with projects in Ghana and West Africa, and handles what they need on the ground.
+
+<img src=".github/readme/services.webp" alt="DrillCorp's six energy services" width="100%">
+
+| | |
+|:--|:--|
+| **Oil & gas consultancy** | **Drilling services partnerships** |
+| **Fuel marking & authentication** | **Fuel supply chain monitoring** |
+| **Automatic tank gauging** | **Mining fuel management** |
+
+## For partners new to Ghana
 
 <img src=".github/readme/partners.webp" alt="What DrillCorp offers its partners" width="100%">
 
-Companies new to Ghana can see what DrillCorp handles for them.
+<img src=".github/readme/phone.webp" alt="DrillCorp Resources on a phone" width="220" align="left">
 
-## Sharp on every screen
+### Sharp on every screen
 
-<img src=".github/readme/phones.webp" alt="DrillCorp Resources on a phone" width="100%">
+Black and gold, fast to load, and easy to read on a phone at the wellsite.
 
-**Built with** Astro.
+**[Partner with DrillCorp →](https://www.drillcorpresources.com/partnerships/)**
 
-<br>
+<br clear="left">
 
 <details>
 <summary><b>Under the hood</b> (for developers)</summary>
